@@ -29,4 +29,25 @@ public class PersonController {
             personas[j + 1] = aux;
         }
     }
+    //Metodo ordena las personas segun el
+    // PREMEDIO de sus notas con seleccion
+    public void sortPersonByAvrNotas(Person[] personas){
+        for (int i = 0; i < personas.length - 1; i++) {
+            int index = i;
+            for (int j = i + 1; j < personas.length; j++) {
+                int avrJ = personas[j].getPromedio()[0];
+                if (avrJ < personas[index].getPromedio()[0])
+                    index = j;
+                
+            }
+            if (i != index) {
+                // Intercambiar personas[i] con personas[index]
+                Person aux = personas[i];
+                personas[i] = personas[index];
+                personas[index] = aux;
+            }
+        }
+    }
+
 }
+
